@@ -337,6 +337,11 @@ final class PrefixAllGlobalsSniff extends AbstractFunctionParameterSniff {
 		'twentytwentytwo_styles'                         => true,
 		'twentytwentytwo_support'                        => true,
 		'wp_authenticate'                                => true,
+
+		/*
+		 * The wp_cache_* functions below are conditionally (re)declared as pluggable in wp-includes/cache-compat.php,
+		 * allowing a persistent object cache drop-in to override them. Their primary declarations are in wp-includes/cache.php.
+		 */
 		'wp_cache_add_multiple'                          => true,
 		'wp_cache_delete_multiple'                       => true,
 		'wp_cache_flush_group'                           => true,
@@ -349,6 +354,7 @@ final class PrefixAllGlobalsSniff extends AbstractFunctionParameterSniff {
 		'wp_cache_set_salted'                            => true,
 		'wp_cache_supports'                              => true,
 		'wp_cache_switch_to_blog'                        => true,
+
 		'wp_check_password'                              => true,
 		'wp_clear_auth_cookie'                           => true,
 		'wp_clearcookie'                                 => true, // Deprecated.
